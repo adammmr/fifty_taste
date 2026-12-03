@@ -1,0 +1,434 @@
+@baseUrl = http://localhost:7001/api/v1
+@token = replace-me
+@tenantId = replace-me
+
+### Register restaurant owner
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Ada",
+  "lastName": "Okafor",
+  "email": "ada@example.com",
+  "password": "ChangeThis-Password-123",
+  "tenantName": "Fifty Taste",
+  "tenantSlug": "fifty-taste"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ada@example.com",
+  "password": "ChangeThis-Password-123"
+}
+
+### Switch tenant context
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Current tenant
+GET {{baseUrl}}/restaurant/current
+Authorization: Bearer {{token}}
+
+### Create branch
+POST {{baseUrl}}/branches
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Wuse 2",
+  "code": "WUSE2",
+  "phone": "+2348000000000",
+  "address": {
+    "street": "Example Street",
+    "city": "Abuja",
+    "state": "FCT",
+    "country": "Nigeria"
+  }
+}
+
+### Verify email
+POST {{baseUrl}}/auth/verify-email
+Content-Type: application/json
+
+{ "token": "paste-token-from-email" }
+
+### Resend verification email
+POST {{baseUrl}}/auth/resend-verification
+Authorization: Bearer {{token}}
+
+### Create role
+POST {{baseUrl}}/roles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Cashier", "key": "cashier", "permissions": ["orders.view", "orders.create", "payments.view"] }
+
+### Invite staff member
+POST {{baseUrl}}/memberships/invitations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "email": "staff@example.com", "roleId": "replace-role-id", "branchIds": [] }
+
+### Accept staff invitation (sign in as invited email first)
+POST {{baseUrl}}/memberships/invitations/accept
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "token": "paste-token-from-email" }
+
+### List staff memberships
+GET {{baseUrl}}/memberships?page=1&limit=20
+Authorization: Bearer {{token}}
+
+### List customers
+GET {{baseUrl}}/customers?page=1&limit=20
+Authorization: Bearer {{token}}
+
+### Update own profile
+PATCH {{baseUrl}}/users/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "firstName": "Ada", "phone": "+2348000000000" }
+
+### Create menu category
+POST {{baseUrl}}/menu/categories
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Main Courses",
+  "description": "Signature meals",
+  "sortOrder": 1
+}
+
+### Create menu product (replace categoryId)
+POST {{baseUrl}}/menu/products
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "000000000000000000000000",
+  "name": "Grilled Chicken Rice",
+  "sku": "GCR-001",
+  "description": "Grilled chicken served with rice",
+  "price": 8500,
+  "currency": "NGN",
+  "preparationMinutes": 20,
+  "modifierGroups": [
+    {
+      "name": "Extras",
+      "required": false,
+      "minSelect": 0,
+      "maxSelect": 2,
+      "options": [
+        { "name": "Extra chicken", "price": 2500 },
+        { "name": "Fried plantain", "price": 1000 }
+      ]
+    }
+  ]
+}
+
+### Create order (replace branchId/productId and optional customerId)
+POST {{baseUrl}}/orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "branchId": "000000000000000000000000",
+  "source": "pos",
+  "type": "takeaway",
+  "items": [
+    { "productId": "000000000000000000000000", "quantity": 2, "modifierOptionIds": [] }
+  ],
+  "paymentMethod": "cash",
+  "notes": "No cutlery"
+}
+
+### Move order to confirmed (replace orderId)
+PATCH {{baseUrl}}/orders/{{orderId}}/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "status": "confirmed" }
+
+### Record cash/card payment as paid (manual POS recording only)
+PATCH {{baseUrl}}/orders/{{orderId}}/payment-status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "paymentStatus": "paid", "paymentMethod": "cash" }
+
+
+### Initialize Paystack checkout
+POST {{baseUrl}}/payments/initialize
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "orderId": "{{orderId}}", "email": "customer@example.com" }
+
+### Verify payment
+GET {{baseUrl}}/payments/verify/{{paymentReference}}
+Authorization: Bearer {{accessToken}}
+
+### Create ingredient
+POST {{baseUrl}}/inventory/ingredients
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "name": "Basmati Rice", "sku": "RICE-001", "unit": "kg", "lowStockThreshold": 5 }
+
+### Record stock purchase
+POST {{baseUrl}}/inventory/stock/movements
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "branchId": "{{branchId}}", "ingredientId": "{{ingredientId}}", "type": "purchase", "quantity": 25, "unitCost": 3500, "reference": "PO-0001" }
+
+### Kitchen queue
+GET {{baseUrl}}/kitchen/queue?branchId={{branchId}}
+Authorization: Bearer {{accessToken}}
+
+### Public storefront profile
+GET {{baseUrl}}/storefront/fifty-taste
+
+### Public branch menu
+GET {{baseUrl}}/storefront/fifty-taste/branches/ABUJA01/menu
+
+### Public guest order
+POST {{baseUrl}}/storefront/fifty-taste/branches/ABUJA01/orders
+Content-Type: application/json
+
+{
+  "customer": { "name": "Ada Okafor", "phone": "+2348000000000", "email": "ada@example.com" },
+  "type": "takeaway",
+  "items": [{ "productId": "<menu-product-id>", "quantity": 2 }]
+}
+
+### Track public order (use token returned at checkout)
+GET {{baseUrl}}/storefront/orders/track/<tracking-token>
+
+### Create supplier (requires procurement.manage)
+POST {{baseUrl}}/procurement/suppliers
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "name": "Fresh Produce Supply", "phone": "+2348000000000" }
+
+### Create purchase order (requires procurement.manage)
+POST {{baseUrl}}/procurement/purchase-orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "branchId": "<branch-id>",
+  "supplierId": "<supplier-id>",
+  "items": [{ "ingredientId": "<ingredient-id>", "quantity": 20, "unitCost": 1500 }]
+}
+
+### Receive purchase order stock (requires procurement.receive)
+POST {{baseUrl}}/procurement/purchase-orders/<purchase-order-id>/receive
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "items": [{ "ingredientId": "<ingredient-id>", "quantity": 20 }] }
+
+### Phase 6: customer registration
+POST {{baseUrl}}/customer-portal/fifty-taste/register
+Content-Type: application/json
+
+{
+  "firstName": "Ada",
+  "lastName": "Okafor",
+  "email": "ada@example.com",
+  "phone": "+2348000000000",
+  "password": "ChangeThisPassword123!"
+}
+
+### Phase 6: customer login
+POST {{baseUrl}}/customer-portal/fifty-taste/login
+Content-Type: application/json
+
+{ "email": "ada@example.com", "password": "ChangeThisPassword123!" }
+
+### Phase 6: save cart (requires customer token)
+PUT {{baseUrl}}/customer-portal/cart
+Authorization: Bearer {{customerAccessToken}}
+Content-Type: application/json
+
+{
+  "branchId": "{{branchId}}",
+  "items": [{ "productId": "{{productId}}", "quantity": 2, "modifierOptionIds": [] }]
+}
+
+### Phase 6: checkout (requires customer token)
+POST {{baseUrl}}/customer-portal/checkout
+Authorization: Bearer {{customerAccessToken}}
+Content-Type: application/json
+
+{ "type": "takeaway" }
+
+### Phase 6: initialize Paystack checkout
+POST {{baseUrl}}/customer-portal/orders/{{orderId}}/payments/initialize
+Authorization: Bearer {{customerAccessToken}}
+Content-Type: application/json
+
+{}
+
+### Phase 6: verify customer payment
+POST {{baseUrl}}/customer-portal/payments/verify/{{paymentReference}}
+Authorization: Bearer {{customerAccessToken}}
+
+### Phase 6: customer reservations
+POST {{baseUrl}}/customer-portal/reservations
+Authorization: Bearer {{customerAccessToken}}
+Content-Type: application/json
+
+{ "branchId": "{{branchId}}", "date": "2027-01-15", "time": "19:00", "partySize": 4, "occasion": "Birthday" }
+
+### Phase 6: create a promotion (staff token)
+POST {{baseUrl}}/promotions
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "code": "WELCOME10", "name": "Welcome discount", "type": "percentage", "value": 10, "minimumOrder": 5000, "perCustomerLimit": 1 }
+
+### Phase 6: create a loyalty reward (staff token)
+POST {{baseUrl}}/loyalty/rewards
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "name": "₦1,000 off your next order", "description": "A thank-you reward", "pointsCost": 100, "discountType": "fixed", "discountValue": 1000, "quantityAvailable": 100 }
+
+### Phase 6: redeem a loyalty reward (customer token)
+POST {{baseUrl}}/customer-portal/loyalty/rewards/{{rewardId}}/redeem
+Authorization: Bearer {{customerAccessToken}}
+Content-Type: application/json
+
+{}
+
+### Phase 7 — Platform administrator login
+POST {{baseUrl}}/platform/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "replace-with-your-platform-password"
+}
+
+### Phase 7 — Platform overview (use platform token)
+GET {{baseUrl}}/platform/overview
+Authorization: Bearer {{platformToken}}
+
+### Phase 7 — Create a SaaS plan (platform token)
+POST {{baseUrl}}/platform/plans
+Authorization: Bearer {{platformToken}}
+Content-Type: application/json
+
+{
+  "name": "Growth",
+  "code": "growth",
+  "description": "For growing restaurant teams",
+  "price": 25000,
+  "currency": "NGN",
+  "interval": "monthly",
+  "trialDays": 14,
+  "limits": { "branches": 3, "staff": 20, "monthlyOrders": 5000 },
+  "features": ["Online ordering", "Kitchen display", "Inventory"]
+}
+
+### Phase 7 — Request subscription (tenant token)
+POST {{baseUrl}}/subscriptions/request
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "planId": "<subscription-plan-id>", "interval": "monthly" }
+
+### Phase 7 — Finance summary (tenant token)
+GET {{baseUrl}}/finance/summary?from=2026-12-01&to=2026-12-31
+Authorization: Bearer {{token}}
+
+### Phase 7 — Record an expense (tenant token)
+POST {{baseUrl}}/finance/entries
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "expense",
+  "category": "Utilities",
+  "description": "December electricity bill",
+  "amount": 85000,
+  "currency": "NGN"
+}
+
+### Phase 7 — Create a tax rule (tenant token)
+POST {{baseUrl}}/tax
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "VAT",
+  "code": "VAT",
+  "rate": 7.5,
+  "calculation": "exclusive",
+  "appliesTo": "all"
+}
+
+### Phase 7 — Create a delivery zone (tenant token)
+POST {{baseUrl}}/delivery/zones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "branchId": "<branch-id>",
+  "name": "Central District",
+  "areas": ["Wuse", "Maitama", "Central Area"],
+  "fee": 2500,
+  "minimumOrder": 5000,
+  "estimatedMinutes": 50
+}
+
+### Phase 7 — Open a support ticket (tenant token)
+POST {{baseUrl}}/support
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subject": "Need assistance configuring delivery fees",
+  "message": "Please assist us with setting up delivery zones for our branches.",
+  "category": "technical",
+  "priority": "normal"
+}
+
+### Current subscription entitlements
+GET {{baseUrl}}/entitlements
+Authorization: Bearer {{accessToken}}
+
+### Seed default chart of accounts
+POST {{baseUrl}}/accounting/accounts/seed
+Authorization: Bearer {{accessToken}}
+
+### Create balanced journal entry
+POST {{baseUrl}}/accounting/journals
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "description": "Record a sample cash sale",
+  "source": "manual",
+  "idempotencyKey": "sample-cash-sale-2026-001",
+  "lines": [
+    { "accountId": "REPLACE_WITH_CASH_ACCOUNT_ID", "debit": 15000, "credit": 0 },
+    { "accountId": "REPLACE_WITH_SALES_ACCOUNT_ID", "debit": 0, "credit": 15000 }
+  ]
+}
+
+### Trial balance
+GET {{baseUrl}}/accounting/trial-balance
+Authorization: Bearer {{accessToken}}

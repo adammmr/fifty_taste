@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TenantAudit = exports.FinancialEntry = void 0;
+const mongoose_1 = require("mongoose");
+const entrySchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Branch", index: true }, type: { type: String, enum: ["expense", "income", "adjustment", "refund"], required: true, index: true }, category: { type: String, required: true, trim: true }, description: { type: String, required: true, maxlength: 500 }, amount: { type: Number, required: true, min: 0 }, currency: { type: String, default: "NGN", uppercase: true }, reference: String, occurredAt: { type: Date, default: Date.now, index: true }, createdBy: { type: mongoose_1.Schema.Types.ObjectId, ref: "User" }, metadata: { type: mongoose_1.Schema.Types.Mixed, default: {} } }, { timestamps: true, versionKey: false });
+entrySchema.index({ tenantId: 1, occurredAt: -1 });
+exports.FinancialEntry = (0, mongoose_1.model)("FinancialEntry", entrySchema);
+const tenantAuditSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, actorId: { type: mongoose_1.Schema.Types.ObjectId, ref: "User" }, action: { type: String, required: true, index: true }, resourceType: { type: String, required: true }, resourceId: String, branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Branch" }, ip: String, userAgent: String, metadata: { type: mongoose_1.Schema.Types.Mixed, default: {} } }, { timestamps: true, versionKey: false });
+tenantAuditSchema.index({ tenantId: 1, createdAt: -1 });
+exports.TenantAudit = (0, mongoose_1.model)("TenantAudit", tenantAuditSchema);

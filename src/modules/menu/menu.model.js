@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.MenuProduct = exports.MenuCategory = void 0;
+const mongoose_1 = require("mongoose");
+const modifierOptionSchema = new mongoose_1.Schema({ name: { type: String, required: true, trim: true }, price: { type: Number, default: 0, min: 0 }, available: { type: Boolean, default: true } }, { _id: true });
+const modifierGroupSchema = new mongoose_1.Schema({ name: { type: String, required: true }, required: { type: Boolean, default: false }, minSelect: { type: Number, default: 0, min: 0 }, maxSelect: { type: Number, default: 1, min: 1 }, options: { type: [modifierOptionSchema], default: [] } }, { _id: true });
+const categorySchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, name: { type: String, required: true, trim: true }, description: { type: String, maxlength: 500 }, imageUrl: String, sortOrder: { type: Number, default: 0 }, status: { type: String, enum: ["active", "inactive"], default: "active" } }, { timestamps: true, versionKey: false });
+categorySchema.index({ tenantId: 1, name: 1 }, { unique: true });
+exports.MenuCategory = (0, mongoose_1.model)("MenuCategory", categorySchema);
+const productSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, categoryId: { type: mongoose_1.Schema.Types.ObjectId, ref: "MenuCategory", required: true }, name: { type: String, required: true, trim: true }, description: { type: String, maxlength: 2000 }, sku: { type: String, trim: true, uppercase: true }, imageUrl: String, galleryImages: { type: [String], default: [] }, videoUrl: String, videoFileUrl: String, ingredients: { type: [String], default: [] }, allergens: { type: [String], default: [] }, nutrition: { calories: Number, protein: Number, carbohydrates: Number, fat: Number }, servingSize: String, costPrice: { type: Number, min: 0 }, preparationNotes: { type: String, maxlength: 2000 }, price: { type: Number, required: true, min: 0 }, compareAtPrice: { type: Number, min: 0 }, currency: { type: String, default: "NGN", uppercase: true }, modifierGroups: { type: [modifierGroupSchema], default: [] }, dietaryTags: [String], preparationMinutes: { type: Number, default: 0, min: 0 }, isAvailable: { type: Boolean, default: true }, isFeatured: { type: Boolean, default: false }, status: { type: String, enum: ["active", "inactive"], default: "active" } }, { timestamps: true, versionKey: false });
+productSchema.index({ tenantId: 1, sku: 1 }, { unique: true, sparse: true });
+productSchema.index({ tenantId: 1, categoryId: 1, status: 1 });
+exports.MenuProduct = (0, mongoose_1.model)("MenuProduct", productSchema);

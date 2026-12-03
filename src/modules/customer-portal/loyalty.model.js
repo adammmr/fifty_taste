@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LoyaltyRedemption = exports.LoyaltyReward = void 0;
+const mongoose_1 = require("mongoose");
+const rewardSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, name: { type: String, required: true, trim: true, maxlength: 100 }, description: { type: String, maxlength: 500 }, pointsCost: { type: Number, required: true, min: 1 }, discountType: { type: String, enum: ["percentage", "fixed"], required: true }, discountValue: { type: Number, required: true, min: 0 }, maximumDiscount: { type: Number, min: 0 }, quantityAvailable: { type: Number, min: 0 }, status: { type: String, enum: ["active", "inactive"], default: "active" } }, { timestamps: true, versionKey: false });
+rewardSchema.index({ tenantId: 1, status: 1 });
+exports.LoyaltyReward = (0, mongoose_1.model)("LoyaltyReward", rewardSchema);
+const redemptionSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, customerId: { type: mongoose_1.Schema.Types.ObjectId, ref: "CustomerProfile", required: true, index: true }, rewardId: { type: mongoose_1.Schema.Types.ObjectId, ref: "LoyaltyReward", required: true }, promotionId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Promotion", required: true }, code: { type: String, required: true, unique: true }, pointsSpent: { type: Number, required: true }, status: { type: String, enum: ["issued", "redeemed", "expired", "cancelled"], default: "issued", index: true }, orderId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Order" }, expiresAt: Date }, { timestamps: true, versionKey: false });
+redemptionSchema.index({ tenantId: 1, customerId: 1, createdAt: -1 });
+exports.LoyaltyRedemption = (0, mongoose_1.model)("LoyaltyRedemption", redemptionSchema);

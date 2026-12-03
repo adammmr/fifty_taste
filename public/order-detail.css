@@ -1,0 +1,60 @@
+/* Fifty Taste — order detail page polish */
+.detail-content{width:100%;max-width:1420px;margin:0 auto;padding-top:28px}
+.detail-content .back-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;color:var(--muted);font-size:.76rem;font-weight:600;text-decoration:none;transition:color .18s ease}
+.detail-content .back-link:hover{color:var(--gold)}
+.detail-content .back-link svg{width:15px;height:15px}
+#detailRoot{min-width:0}
+#detailRoot>.detail-card{padding:0;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+#detailRoot .detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;padding:26px 28px 23px;background:radial-gradient(80% 150% at 100% 0%,rgba(142,43,64,.16),transparent 58%),linear-gradient(120deg,var(--panel),var(--card));border-bottom:1px solid var(--line)}
+#detailRoot .detail-head>div{min-width:0}
+#detailRoot .detail-head .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.63rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+#detailRoot .detail-head h1{margin:9px 0 6px;color:var(--text);font:500 clamp(1.8rem,3vw,2.45rem)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+#detailRoot .detail-head p{color:var(--muted);font-size:.74rem;line-height:1.6}
+#detailRoot .detail-head>.status-pill{flex:none;margin-top:5px;padding:7px 11px;font-size:.65rem}
+#detailRoot .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:19px 22px 4px}
+#detailRoot .detail-grid>div{min-width:0;padding:16px 17px;background:var(--card);border:1px solid var(--line);border-radius:13px}
+#detailRoot .detail-grid h3{margin:0 0 9px;color:var(--gold);font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#detailRoot .detail-grid p{color:var(--text);font-size:.74rem;line-height:1.85;overflow-wrap:anywhere}
+#detailRoot table{display:block;width:calc(100% - 44px);margin:18px 22px 0;border:1px solid var(--line);border-radius:13px;border-spacing:0;border-collapse:separate;overflow-x:auto;overflow-y:hidden;background:var(--card)}
+#detailRoot table thead,#detailRoot table tbody{width:100%}
+#detailRoot table tr{width:100%}
+#detailRoot table th{padding:13px 15px;background:color-mix(in srgb,var(--card) 72%,var(--panel));color:var(--muted);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-align:left;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--line)}
+#detailRoot table td{padding:14px 15px;color:var(--text);font-size:.72rem;vertical-align:middle;border-bottom:1px solid var(--line);white-space:nowrap}
+#detailRoot table tbody tr:last-child td{border-bottom:0}
+#detailRoot table td:first-child{min-width:190px;font-weight:600;white-space:normal}
+#detailRoot table td:first-child small{display:block;margin-top:4px;color:var(--muted);font-size:.64rem;font-weight:400}
+#detailRoot .invoice-totals{width:min(390px,calc(100% - 44px));margin:17px 22px 0 auto;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:13px}
+#detailRoot .invoice-totals>div{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:7px 0;color:var(--muted);font-size:.7rem}
+#detailRoot .invoice-totals>div b{color:var(--text);font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums}
+#detailRoot .invoice-totals>div.grand{margin-top:7px;padding-top:13px;border-top:1px solid var(--line);color:var(--text);font-size:.8rem;font-weight:700}
+#detailRoot .invoice-totals>div.grand b{color:var(--gold);font-size:1.05rem;font-weight:700}
+#detailRoot .actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;padding:19px 22px 22px}
+#detailRoot .actions .primary-btn,#detailRoot .actions .secondary-btn,#detailRoot .actions .danger-btn{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 16px;border-radius:10px;font-size:.7rem;font-weight:700;cursor:pointer;text-decoration:none}
+#detailRoot .actions .primary-btn{border:1px solid var(--gold);background:var(--gold);color:#21180c}
+#detailRoot .actions .secondary-btn{border:1px solid var(--line);background:var(--card);color:var(--text)}
+#detailRoot .actions button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#detailRoot .detail-empty{padding:70px 20px;text-align:center}
+#detailRoot .detail-empty h2{color:var(--text);font:500 1.6rem 'Playfair Display',Georgia,serif}
+#detailRoot .detail-empty p{margin:8px 0 18px;color:var(--muted);font-size:.76rem}
+@media(max-width:760px){
+  .detail-content{padding:20px 16px 28px}
+  #detailRoot .detail-head{padding:21px 19px;flex-direction:column;gap:12px}
+  #detailRoot .detail-head>.status-pill{margin-top:0}
+  #detailRoot .detail-grid{grid-template-columns:1fr;padding:14px 15px 0}
+  #detailRoot table{width:calc(100% - 30px);margin:14px 15px 0;min-width:0}
+  #detailRoot table th,#detailRoot table td{padding:12px 11px}
+  #detailRoot .invoice-totals{width:calc(100% - 30px);margin:14px 15px 0}
+  #detailRoot .actions{padding:16px 15px 18px}
+}
+@media(max-width:480px){
+  #detailRoot .detail-head h1{font-size:1.75rem}
+  #detailRoot .actions{flex-direction:column-reverse;align-items:stretch}
+  #detailRoot .actions>*{width:100%}
+}
+@media print{
+  #detailRoot>.detail-card{box-shadow:none!important;border:0!important}
+  #detailRoot .detail-head{background:#fff!important}
+  #detailRoot .detail-head h1,#detailRoot .detail-grid p,#detailRoot table td,#detailRoot .invoice-totals>div b{color:#171717!important}
+  #detailRoot .detail-grid>div,#detailRoot table,#detailRoot .invoice-totals{background:#fff!important;border-color:#ddd!important}
+  #detailRoot .actions{display:none!important}
+}

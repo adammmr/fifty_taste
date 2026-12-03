@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AccountingPeriod = exports.JournalEntry = exports.LedgerAccount = void 0;
+const mongoose_1 = require("mongoose");
+const accountSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, code: { type: String, required: true }, name: { type: String, required: true }, type: { type: String, enum: ["asset", "liability", "equity", "revenue", "expense"], required: true }, normalBalance: { type: String, enum: ["debit", "credit"], required: true }, isSystem: { type: Boolean, default: false }, isActive: { type: Boolean, default: true } }, { timestamps: true });
+accountSchema.index({ tenantId: 1, code: 1 }, { unique: true });
+exports.LedgerAccount = (0, mongoose_1.model)("LedgerAccount", accountSchema);
+const lineSchema = new mongoose_1.Schema({ accountId: { type: mongoose_1.Schema.Types.ObjectId, ref: "LedgerAccount", required: true }, description: String, debit: { type: Number, default: 0, min: 0 }, credit: { type: Number, default: 0, min: 0 }, branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Branch" } }, { _id: false });
+const journalSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, journalNumber: { type: String, required: true }, source: { type: String, enum: ["manual", "order", "payment", "refund", "inventory", "procurement", "subscription", "adjustment"], default: "manual" }, sourceReference: String, description: { type: String, required: true }, currency: { type: String, default: "NGN" }, lines: { type: [lineSchema], validate: (v) => v.length >= 2 }, totalDebit: Number, totalCredit: Number, status: { type: String, enum: ["posted", "reversed"], default: "posted" }, postedAt: { type: Date, default: Date.now }, postedBy: { type: mongoose_1.Schema.Types.ObjectId, ref: "User" }, idempotencyKey: String }, { timestamps: true });
+journalSchema.index({ tenantId: 1, journalNumber: 1 }, { unique: true });
+journalSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: true, sparse: true });
+exports.JournalEntry = (0, mongoose_1.model)("JournalEntry", journalSchema);
+const periodSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, name: { type: String, required: true }, startsAt: { type: Date, required: true }, endsAt: { type: Date, required: true }, status: { type: String, enum: ["open", "closed"], default: "open" }, closedAt: Date, closedBy: { type: mongoose_1.Schema.Types.ObjectId, ref: "User" } }, { timestamps: true });
+periodSchema.index({ tenantId: 1, startsAt: 1, endsAt: 1 });
+exports.AccountingPeriod = (0, mongoose_1.model)("AccountingPeriod", periodSchema);

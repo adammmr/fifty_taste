@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authenticate_1 = require("../../core/middleware/authenticate");
+const tenantContext_1 = require("../../core/middleware/tenantContext");
+const asyncHandler_1 = require("../../core/utils/asyncHandler");
+const entitlements_service_1 = require("./entitlements.service");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate, tenantContext_1.requireTenantContext);
+router.get("/", (0, tenantContext_1.requirePermission)("subscription.view", "*"), (0, asyncHandler_1.asyncHandler)(async (req, res) => res.json({ success: true, data: await (0, entitlements_service_1.getTenantEntitlements)(req.auth.tenantId) })));
+exports.default = router;

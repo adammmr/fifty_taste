@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0908">
+<title>Menu Management · Fifty Taste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ops.css">
+<link rel="stylesheet" href="menu.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+(function(){var t='dark';try{t=localStorage.getItem('ft-kds-theme')||'dark'}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<link rel="stylesheet" href="unified.css"><link rel="stylesheet" href="/enhancements.css"></head>
+<body data-page="menu">
+<div class="shell menu-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark"><img class="ft-brand-logo" src="/assets/fifty-taste-logo-dark.png" alt="Fifty Taste"></span><span class="brand-txt"><b>FIFTY TASTE</b><small>Admin Workspace</small></span></a>
+    <p class="nav-label">Management</p>
+    <nav class="nav">
+      <a href="index.html"><i data-lucide="layout-dashboard"></i>Overview</a>
+      <a href="orders.html"><i data-lucide="receipt-text"></i>Orders<span class="count" id="navCount">5</span></a><a href="payments.html"><i data-lucide="wallet-cards"></i>Payments</a>
+      <a href="menu.html" class="active"><i data-lucide="utensils"></i>Menu</a>
+      <a href="customers.html"><i data-lucide="users"></i>Customers</a>
+      <a href="promotions.html"><i data-lucide="ticket-percent"></i>Coupons &amp; loyalty</a>
+      <a href="staff.html"><i data-lucide="contact-round"></i>Staff</a>
+      <a href="reports.html"><i data-lucide="chart-no-axes-combined"></i>Reports</a>
+      <a href="settings.html"><i data-lucide="settings-2"></i>Settings</a>
+    </nav>
+    <p class="nav-label">Shortcuts</p>
+    <nav class="nav">
+      <a href="kitchen.html"><i data-lucide="chef-hat"></i>Kitchen display</a>
+      <a href="#" data-demo="Customer storefront opens in its own project."><i data-lucide="external-link"></i>Customer website</a>
+    </nav>
+    <div class="side-user"><span class="avatar">AY</span><span><b>Amira Yusuf</b><small>admin@fiftytaste.com</small></span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="sidebarBtn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      <div class="crumb">Workspace <span>/</span> <b>Menu management</b></div>
+      <div class="topbar-right">
+        <span class="today" id="dateNow"></span>
+        <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme"><i data-lucide="sun"></i></button>
+        <button class="icon-btn" data-demo="You're all caught up." aria-label="Notifications"><i data-lucide="bell"></i><i class="ping"></i></button>
+      </div>
+    </header>
+
+    <main class="content menu-content">
+      <section class="menu-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> CATALOGUE CONTROL</div>
+          <h1>Your menu,<br><em>beautifully managed.</em></h1>
+          <p>Keep your dishes, pricing and availability in sync. A clear view of everything your guests can order.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="addMenu"><i data-lucide="plus"></i> Add menu item</button>
+            <button class="secondary-btn" id="exportMenu"><i data-lucide="download"></i> Export catalogue</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-plate"><div class="plate-inner"><i data-lucide="chef-hat"></i></div></div>
+          <span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span>
+          <div class="art-caption"><span>FIFTY TASTE</span><b>Made to be<br>remembered.</b></div>
+        </div>
+      </section>
+
+      <section class="menu-stats" aria-label="Menu summary">
+        <article class="stat-card"><span class="stat-icon"><i data-lucide="utensils"></i></span><div><small>Total items</small><b id="statTotal">—</b><span class="stat-foot">Across your catalogue</span></div></article>
+        <article class="stat-card"><span class="stat-icon green"><i data-lucide="check-circle-2"></i></span><div><small>Available now</small><b id="statAvailable">—</b><span class="stat-foot">Visible to customers</span></div></article>
+        <article class="stat-card"><span class="stat-icon amber"><i data-lucide="eye-off"></i></span><div><small>Unavailable</small><b id="statUnavailable">—</b><span class="stat-foot">Temporarily hidden</span></div></article>
+        <article class="stat-card"><span class="stat-icon gold"><i data-lucide="trending-up"></i></span><div><small>Items sold today</small><b id="statSold">—</b><span class="stat-foot">From sample activity</span></div></article>
+      </section>
+
+      <section class="catalogue-section">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE COLLECTION</div><h2>Menu catalogue</h2><p>Search, edit and organise your dishes.</p></div>
+          <div class="catalogue-note"><span class="live-dot"></span> Changes sync to your restaurant database</div>
+        </div>
+        <div class="catalogue-toolbar">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filter by category"></div>
+          <div class="catalogue-tools">
+            <label class="menu-search"><i data-lucide="search"></i><input id="menuSearch" type="search" placeholder="Search dishes..." autocomplete="off"><kbd>/</kbd></label>
+            <label class="sort-select"><i data-lucide="arrow-up-down"></i><select id="menuSort" aria-label="Sort menu items"><option value="featured">Featured first</option><option value="name">Name A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="sold">Best selling</option></select></label>
+          </div>
+        </div>
+        <div class="result-line"><span id="resultCount">Showing all items</span><button id="clearFilters" class="text-action">Clear filters <i data-lucide="x"></i></button></div>
+        <div class="menu-grid premium-menu-grid" id="menuGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><span><i data-lucide="search-x"></i></span><h3>No dishes found</h3><p>Try another search or category, or add a new menu item.</p><button class="secondary-btn" id="resetMenuFilters">Reset filters</button></div>
+      </section>
+      <footer class="menu-page-foot"><span>© 2026 Fifty Taste · Admin workspace</span><span>Thoughtfully prepared. Beautifully served.</span></footer>
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="menu-modal" id="menuModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="menu-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="dialog-head"><div><span class="eyebrow">CATALOGUE EDITOR</span><h2 id="modalTitle">Add a menu item</h2><p>Give this dish a place on the Fifty Taste menu.</p></div><button class="close-btn" type="button" data-close-modal aria-label="Close"><i data-lucide="x"></i></button></header>
+    <form id="menuForm">
+      <div class="dialog-scroll">
+        <div class="form-preview"><span class="preview-icon"><i data-lucide="utensils"></i></span><div><b id="previewName">Your dish name</b><small id="previewCategory">New menu item</small></div><strong id="previewPrice">₦0</strong></div>
+        <div class="editor-grid">
+          <label class="editor-field full"><span>Item name <i>*</i></span><input id="itemName" name="name" maxlength="70" placeholder="e.g. Signature Loaded Fries" required></label>
+          <label class="editor-field"><span>Category <i>*</i></span><input id="itemCategory" name="category" list="categoryOptions" maxlength="35" placeholder="e.g. Loaded Fries" required><datalist id="categoryOptions"></datalist></label>
+          <label class="editor-field"><span>Price (₦) <i>*</i></span><input id="itemPrice" name="price" type="number" min="0" step="50" placeholder="15000" required></label>
+          <label class="editor-field full"><span>Description</span><textarea id="itemDescription" name="description" rows="3" maxlength="220" placeholder="Describe the flavours, ingredients and what makes it special..."></textarea><small class="field-hint">A short description helps customers choose.</small></label>
+          <label class="editor-field full"><span>Image URL <small>Optional</small></span><input id="itemImage" name="image" type="url" placeholder="https://example.com/dish.jpg"></label>
+        </div>
+        <div class="availability-box"><div class="availability-symbol"><i data-lucide="store"></i></div><div><b>Available on storefront</b><small>Customers can see and order this item.</small></div><label class="switch-control"><input id="itemAvailable" type="checkbox" checked><span></span></label></div>
+        <div class="availability-box featured-box"><div class="availability-symbol"><i data-lucide="star"></i></div><div><b>Feature this item</b><small>Give this dish priority in your catalogue.</small></div><label class="switch-control"><input id="itemFeatured" type="checkbox"><span></span></label></div>
+      </div>
+      <footer class="dialog-foot"><button class="secondary-btn" type="button" data-close-modal>Cancel</button><button class="primary-btn" type="submit" id="saveMenuItem"><i data-lucide="check"></i> Save menu item</button></footer>
+    <div class="ft-menu-extra"><label>Ingredients <textarea id="itemIngredients" class="control" rows="2" placeholder="e.g. chicken, thyme, garlic, rice"></textarea></label><label>Allergens <input id="itemAllergens" class="control" placeholder="e.g. dairy, nuts, gluten"></label><label>Gallery image URLs <textarea id="itemGallery" class="control" rows="2" placeholder="One image URL per line"></textarea></label><label>Video URL <input id="itemVideo" class="control" placeholder="YouTube / Vimeo / hosted video URL"></label><label>Serving size <input id="itemServing" class="control" placeholder="e.g. serves 1"></label><label>Cost price (₦) <input id="itemCost" class="control" type="number" min="0" step="0.01"></label><label>Preparation notes <textarea id="itemPrepNotes" class="control" rows="2"></textarea></label></div></form>
+  </section>
+</div>
+
+<div class="confirm-modal" id="confirmModal" aria-hidden="true">
+  <div class="modal-backdrop" data-cancel-delete></div>
+  <section class="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <span class="confirm-icon"><i data-lucide="trash-2"></i></span><h3 id="deleteTitle">Remove this item?</h3><p>This removes the item from this browser's demo catalogue. This action cannot be undone.</p>
+    <div><button class="secondary-btn" data-cancel-delete type="button">Keep item</button><button class="danger-btn" id="confirmDelete" type="button">Remove item</button></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>(function(){var page=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.nav a[href]').forEach(function(a){var active=a.getAttribute('href')===page||((page==='customer-detail.html')&&a.getAttribute('href')==='customers.html')||((page==='order-detail.html')&&a.getAttribute('href')==='orders.html');a.classList.toggle('active',active);a.setAttribute('aria-current',active?'page':'false');});var b=document.getElementById('themeBtn');function paint(){var t=document.documentElement.getAttribute('data-theme')||'dark';document.body.setAttribute('data-theme',t);if(b){b.innerHTML='<i data-lucide="'+(t==='dark'?'sun':'moon')+'"></i>';b.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme');if(window.lucide)lucide.createIcons();}}paint();if(b)b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);document.body.setAttribute('data-theme',t);try{localStorage.setItem('ft-kds-theme',t)}catch(err){}paint();},{capture:true});window.addEventListener('storage',function(e){if(e.key==='ft-kds-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);paint()}});})();</script><script src="/socket.io/socket.io.js"></script><script src="ft-api.js"></script><script src="ft-app.js"></script><script src="/enhancements.js"></script></body>
+</html>

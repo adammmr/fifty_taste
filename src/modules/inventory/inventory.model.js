@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.StockMovement = exports.Recipe = exports.StockLevel = exports.Ingredient = void 0;
+const mongoose_1 = require("mongoose");
+const ingredientSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, name: { type: String, required: true, trim: true }, sku: { type: String, uppercase: true, trim: true }, unit: { type: String, enum: ["g", "kg", "ml", "l", "pcs", "pack", "portion"], required: true }, lowStockThreshold: { type: Number, default: 0, min: 0 }, status: { type: String, enum: ["active", "inactive"], default: "active" }, notes: String }, { timestamps: true, versionKey: false });
+ingredientSchema.index({ tenantId: 1, name: 1 }, { unique: true });
+ingredientSchema.index({ tenantId: 1, sku: 1 }, { unique: true, sparse: true });
+exports.Ingredient = (0, mongoose_1.model)("Ingredient", ingredientSchema);
+const stockSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Branch", required: true, index: true }, ingredientId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Ingredient", required: true, index: true }, quantity: { type: Number, required: true, min: 0 }, averageUnitCost: { type: Number, default: 0, min: 0 } }, { timestamps: true, versionKey: false });
+stockSchema.index({ tenantId: 1, branchId: 1, ingredientId: 1 }, { unique: true });
+exports.StockLevel = (0, mongoose_1.model)("StockLevel", stockSchema);
+const recipeSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, productId: { type: mongoose_1.Schema.Types.ObjectId, ref: "MenuProduct", required: true }, ingredients: [{ ingredientId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Ingredient", required: true }, quantity: { type: Number, required: true, min: 0.0001 } }], yieldQuantity: { type: Number, default: 1, min: 1 }, notes: String }, { timestamps: true, versionKey: false });
+recipeSchema.index({ tenantId: 1, productId: 1 }, { unique: true });
+exports.Recipe = (0, mongoose_1.model)("Recipe", recipeSchema);
+const movementSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Branch", required: true, index: true }, ingredientId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Ingredient", required: true }, type: { type: String, enum: ["opening", "purchase", "adjustment_in", "adjustment_out", "waste", "sale", "return"], required: true }, quantity: { type: Number, required: true }, unitCost: { type: Number, default: 0 }, reference: String, note: String, performedBy: { type: mongoose_1.Schema.Types.ObjectId, ref: "User", required: true } }, { timestamps: true, versionKey: false });
+movementSchema.index({ tenantId: 1, branchId: 1, createdAt: -1 });
+exports.StockMovement = (0, mongoose_1.model)("StockMovement", movementSchema);

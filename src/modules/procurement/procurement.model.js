@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.PurchaseOrder = exports.Supplier = void 0;
+const mongoose_1 = require("mongoose");
+const supplierSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, name: { type: String, required: true, trim: true }, contactName: String, email: String, phone: String, address: String, notes: String, status: { type: String, enum: ["active", "inactive"], default: "active" } }, { timestamps: true, versionKey: false });
+supplierSchema.index({ tenantId: 1, name: 1 }, { unique: true });
+exports.Supplier = (0, mongoose_1.model)("Supplier", supplierSchema);
+const lineSchema = new mongoose_1.Schema({ ingredientId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Ingredient", required: true }, description: String, quantity: { type: Number, required: true, min: 0.0001 }, receivedQuantity: { type: Number, default: 0, min: 0 }, unitCost: { type: Number, required: true, min: 0 } }, { _id: false });
+const purchaseOrderSchema = new mongoose_1.Schema({ tenantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Tenant", required: true, index: true }, branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Branch", required: true, index: true }, supplierId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Supplier", required: true }, purchaseOrderNumber: { type: String, required: true }, status: { type: String, enum: ["draft", "submitted", "partially_received", "received", "cancelled"], default: "draft", index: true }, items: { type: [lineSchema], required: true }, currency: { type: String, default: "NGN" }, subtotal: { type: Number, required: true, min: 0 }, notes: String, createdBy: { type: mongoose_1.Schema.Types.ObjectId, ref: "User", required: true }, receivedAt: Date }, { timestamps: true, versionKey: false });
+purchaseOrderSchema.index({ tenantId: 1, purchaseOrderNumber: 1 }, { unique: true });
+exports.PurchaseOrder = (0, mongoose_1.model)("PurchaseOrder", purchaseOrderSchema);
